@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공통영어1 · Lesson 3 Check 종합 퀴즈 (YBM 박준언)</title>
+<style>
+:root{
+  --green:#1D9E75;--green-d:#0F6E56;--green-l:#E1F5EE;--green-deep:#085041;
+  --red:#A32D2D;--red-l:#FCEBEB;--red-deep:#501313;
+  --amber:#BA7517;--amber-l:#FAEEDA;--amber-deep:#633806;
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-deep:#0C3A6B;
+  --purple:#6B3FA0;--purple-l:#F0EAF9;--purple-deep:#2E1248;
+  --bg:#F5F3EF;--card:#FFFFFF;--border:rgba(0,0,0,0.08);
+  --text:#1a1a1a;--muted:#666;--hint:#aaa;
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+#app{max-width:700px;margin:0 auto;padding:24px 16px 60px;}
+.intro-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2.5rem 2rem;text-align:center;margin-top:16px;}
+.intro-logo{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:18px;}
+.intro-title{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:6px;}
+.intro-sub{font-size:14px;color:var(--muted);margin-bottom:24px;}
+.type-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.info-card{background:var(--bg);border-radius:var(--rs);padding:14px 8px;text-align:center;}
+.info-num{font-size:22px;font-weight:800;color:var(--green);}
+.info-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;}
+.time-card{background:var(--bg);border-radius:var(--rs);padding:10px 12px;display:flex;align-items:center;gap:8px;}
+.time-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.time-lbl{font-size:12px;color:var(--muted);}
+.time-val{font-size:13px;font-weight:700;color:var(--text);}
+.start-btn{width:100%;padding:16px;font-size:16px;font-weight:800;font-family:inherit;background:var(--green);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s;}
+.start-btn:hover{background:var(--green-d);}
+.start-btn:active{transform:scale(.98);}
+.type-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;}
+.tb-g{background:var(--blue-l);color:var(--blue-deep);}
+.tb-w{background:var(--red-l);color:var(--red-deep);}
+.tb-b{background:var(--purple-l);color:var(--purple-deep);}
+.tb-o{background:var(--amber-l);color:var(--amber-deep);}
+.hd-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.quiz-counter{font-size:13px;font-weight:700;color:var(--muted);}
+.cutline-chip{font-size:12px;font-weight:700;color:var(--green-deep);background:var(--green-l);padding:3px 10px;border-radius:99px;}
+.progress-wrap{height:5px;background:#DDD;border-radius:99px;overflow:hidden;margin-bottom:12px;}
+.progress-fill{height:5px;background:var(--green);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.timer-row{display:flex;justify-content:flex-end;margin-bottom:12px;}
+.timer-block{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.timer-lbl{font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:.05em;}
+.timer-ring{position:relative;width:52px;height:52px;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:4;}
+.ring-bg{stroke:#E0E0E0;}
+.ring-fill{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .4s;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--text);transition:color .3s;}
+.tw .ring-fill{stroke:var(--amber);}.tw .timer-num{color:var(--amber);}
+.td .ring-fill{stroke:var(--red);}.td .timer-num{color:var(--red);}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.td .timer-ring{animation:pulse .8s infinite;}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:14px;animation:fadeUp .22s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-size:11px;color:var(--hint);margin-bottom:8px;letter-spacing:.05em;}
+.q-ko{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;padding:8px 12px;background:var(--bg);border-radius:var(--rs);}
+.q-en{font-size:16px;line-height:2.1;margin-bottom:16px;color:var(--text);}
+.blank-tag{font-weight:800;font-size:14px;color:var(--blue);background:var(--blue-l);padding:2px 8px;border-radius:5px;margin:0 2px;}
+.blank-lbl{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;}
+.choices{display:flex;gap:8px;flex-wrap:wrap;}
+.choice-btn{flex:1;min-width:100px;padding:11px 12px;font-size:15px;font-family:inherit;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--card);color:var(--text);cursor:pointer;text-align:center;font-weight:600;transition:all .12s;}
+.choice-btn:hover:not(:disabled){border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.choice-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green-deep);font-weight:800;}
+.choice-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-deep);}
+.choice-btn:disabled{cursor:default;}
+.blank-hint{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.blank-input-wrap{display:flex;gap:8px;align-items:stretch;}
+.blank-input{flex:1;padding:11px 13px;font-size:15px;font-family:inherit;border:1.5px solid #CCC;border-radius:var(--rs);background:#FAFAFA;color:var(--text);outline:none;transition:border-color .15s;}
+.blank-input:focus{border-color:var(--purple);background:#fff;}
+.blank-input.correct{border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.blank-input.wrong{border-color:var(--red);background:var(--red-l);color:var(--red-deep);}
+.submit-btn{padding:11px 16px;font-size:14px;font-weight:700;font-family:inherit;background:var(--purple);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;white-space:nowrap;transition:background .12s;}
+.submit-btn:hover{background:var(--purple-deep);}
+.answer-reveal{margin-top:10px;padding:9px 13px;border-radius:var(--rs);font-size:13px;font-weight:600;}
+.ar-ok{background:var(--green-l);color:var(--green-deep);}
+.ar-ng{background:var(--red-l);color:var(--red-deep);}
+.order-area-lbl{font-size:11px;color:var(--hint);margin-bottom:6px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.order-area{min-height:50px;border:2px dashed #DDD;border-radius:var(--rs);padding:8px 10px;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;align-items:center;transition:border-color .2s;}
+.order-area.filled{border-color:var(--amber);background:var(--amber-l);}
+.word-chip{padding:7px 13px;font-size:14px;font-weight:600;border-radius:99px;cursor:pointer;transition:all .14s;user-select:none;white-space:nowrap;}
+.wc-avail{background:var(--card);border:1.5px solid var(--border);color:var(--text);}
+.wc-avail:hover{border-color:var(--amber);background:var(--amber-l);color:var(--amber-deep);}
+.wc-placed{background:var(--amber-l);border:1.5px solid var(--amber);color:var(--amber-deep);}
+.wc-placed:hover{background:#FDEBD0;border-color:#D4881A;}
+.order-check-btn{width:100%;padding:12px;font-size:14px;font-weight:800;font-family:inherit;background:var(--amber);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;margin-top:6px;transition:background .12s;}
+.order-check-btn:hover:not(:disabled){background:var(--amber-deep);}
+.order-check-btn:disabled{background:#CCC;cursor:default;}
+.timeout-msg{margin-top:10px;padding:10px 14px;border-radius:var(--rs);font-size:13px;font-weight:600;background:var(--amber-l);color:var(--amber-deep);border:1px solid #FAC775;}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 22px;text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:46px;margin-bottom:10px;}
+.result-score{font-size:54px;font-weight:800;line-height:1;margin-bottom:8px;}
+.score-pass{color:var(--green);}.score-fail{color:var(--red);}
+.result-badge{display:inline-block;padding:5px 16px;border-radius:99px;font-size:14px;font-weight:800;margin-bottom:8px;}
+.badge-pass{background:var(--green-l);color:var(--green-deep);}
+.badge-fail{background:var(--red-l);color:var(--red-deep);}
+.result-pct{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.stat-row{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.stat-card{background:var(--bg);border-radius:var(--rs);padding:12px 16px;}
+.stat-num{font-size:22px;font-weight:800;}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.s-ok{color:var(--green);}.s-ng{color:var(--red);}.s-to{color:var(--amber);}
+.retry-btn{width:100%;padding:14px;font-size:15px;font-weight:800;font-family:inherit;background:var(--green);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s;}
+.retry-btn:hover{background:var(--green-d);}
+.retry-btn:active{transform:scale(.98);}
+.review-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:10px;margin-top:14px;}
+.review-item{background:var(--card);border:1px solid #F09595;border-radius:var(--rs);padding:13px 15px;margin-bottom:8px;}
+.review-item.to{border-color:#FAC775;}
+.r-num{font-size:11px;color:var(--hint);margin-bottom:6px;}
+.r-ko{font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.6;}
+.r-en{font-size:13px;color:var(--text);margin-bottom:8px;line-height:1.8;}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;margin-right:4px;margin-top:2px;}
+.tag-ng{background:var(--red-l);color:var(--red-deep);}
+.tag-ok{background:var(--green-l);color:var(--green-deep);}
+.tag-to{background:var(--amber-l);color:var(--amber-deep);}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ALL_Q = [
+  // ── 어법&어휘 선택형 ─────────────────────────────────────
+  // 본문
+  {n:'본1',t:'g',en:'How would you react if you [A] an English sign reading "Robot Ahead" on the road while driving in South Africa?',blanks:[{l:'[A]',c:['see','saw'],a:'saw'}]},
+  {n:'본2',t:'g',en:'How would you react if you saw an English sign [A] "Robot Ahead" on the road?',blanks:[{l:'[A]',c:['read','reading'],a:'reading'}]},
+  {n:'본3',t:'g',en:'How would you react if you saw an English sign reading "Robot Ahead" on the road while [A] in South Africa?',blanks:[{l:'[A]',c:['drive','driving'],a:'driving'}]},
+  {n:'본7',t:'g',en:'You would be puzzled [A], but laugh when you learned the term "robot" also means "traffic light" in South Africa.',blanks:[{l:'[A]',c:['momentarily','permanently'],a:'momentarily'}]},
+  {n:'본8',t:'g',en:'You would be puzzled momentarily, but [A] when you learned the term "robot" also means "traffic light" in South Africa.',blanks:[{l:'[A]',c:['laugh','cry'],a:'laugh'}]},
+  {n:'본9',t:'g',en:'You would laugh when you learned [A] the term "robot" also means "traffic light" in South Africa.',blanks:[{l:'[A]',c:['that','what'],a:'that'}]},
+  {n:'본11',t:'g',en:'For visitors from [A] countries, the unique usage of this word might cause confusion.',blanks:[{l:'[A]',c:['other','others'],a:'other'}]},
+  {n:'본12',t:'g',en:'For visitors from other countries, the [A] usage of this word might cause confusion.',blanks:[{l:'[A]',c:['common','unique'],a:'unique'}]},
+  {n:'본13',t:'g',en:'For visitors from other countries, the unique usage of this word might [A] confusion.',blanks:[{l:'[A]',c:['cause','prevent'],a:'cause'}]},
+  {n:'본14',t:'g',en:'The unique usage might cause [A] and misunderstanding.',blanks:[{l:'[A]',c:['clarity','confusion'],a:'confusion'}]},
+  {n:'본16',t:'g',en:'It also highlights the [A] of World Englishes.',blanks:[{l:'[A]',c:['diversity','uniformity'],a:'diversity'}]},
+  {n:'본17',t:'g',en:'World Englishes are the different varieties of the English language [A] around the world.',blanks:[{l:'[A]',c:['used','is used'],a:'used'}]},
+  {n:'본18',t:'g',en:'English has [A] a widely used lingua franca.',blanks:[{l:'[A]',c:['become','been become'],a:'become'}]},
+  {n:'본21',t:'g',en:'English has become a widely used lingua franca due to its [A] usage and adoption in many countries.',blanks:[{l:'[A]',c:['extensive','limited'],a:'extensive'}]},
+  {n:'본22',t:'g',en:'English has become a widely used lingua franca due to its extensive usage and [A] in many countries.',blanks:[{l:'[A]',c:['adoption','refusal'],a:'adoption'}]},
+  {n:'본24',t:'g',en:'About 1.75 billion people around the world [A] English as a useful means of communication.',blanks:[{l:'[A]',c:['use','using'],a:'use'}]},
+  {n:'본25',t:'g',en:'About 1.75 billion people use English due to the [A] demand of English in crucial fields.',blanks:[{l:'[A]',c:['high','low'],a:'high'}]},
+  {n:'본26',t:'g',en:'About 1.75 billion people use English due to the high [A] of English in crucial fields.',blanks:[{l:'[A]',c:['demand','supply'],a:'demand'}]},
+  {n:'본28',t:'g',en:'[A], in the digital era, people are exposed to a vast amount of online information in English on a daily basis.',blanks:[{l:'[A]',c:['Moreover','However'],a:'Moreover'}]},
+  {n:'본30',t:'g',en:'These factors have [A] to the widespread use and global influence of the English language.',blanks:[{l:'[A]',c:['consistently contributed','been consistently contributed'],a:'consistently contributed'}]},
+  {n:'본32',t:'g',en:'As English ability [A] in different nations, various English varieties have emerged worldwide.',blanks:[{l:'[A]',c:['grows','is grown'],a:'grows'}]},
+  {n:'본33',t:'g',en:'As English ability grows in different nations, various English varieties have [A] worldwide.',blanks:[{l:'[A]',c:['emerged','vanished'],a:'emerged'}]},
+  {n:'본35',t:'g',en:'[A], British English and American English were considered the standard models.',blanks:[{l:'[A]',c:['Previously','Subsequently'],a:'Previously'}]},
+  {n:'본36',t:'g',en:'Previously, British English and American English [A] the standard models.',blanks:[{l:'[A]',c:['considered','were considered'],a:'were considered'}]},
+  {n:'본37',t:'g',en:'Previously, British English and American English were considered the [A] models.',blanks:[{l:'[A]',c:['standard','exceptional'],a:'standard'}]},
+  {n:'본38',t:'g',en:'[A], it is important to note that American English was initially seen as a regional variation rather than a standard form.',blanks:[{l:'[A]',c:['Hence','However'],a:'However'}]},
+  {n:'본39',t:'g',en:'However, [A] is important to note that American English was initially seen as a regional variation.',blanks:[{l:'[A]',c:['it','that'],a:'it'}]},
+  {n:'본43',t:'g',en:'When a language is [A] in a specific region or community, it is natural for it to undergo changes.',blanks:[{l:'[A]',c:['adopted','rejected'],a:'adopted'}]},
+  {n:'본48',t:'g',en:'The change is particularly [A] in vocabulary.',blanks:[{l:'[A]',c:['noticeable','unnoticeable'],a:'noticeable'}]},
+  {n:'본53',t:'g',en:'In Indian English, "prepone" was coined to mean "to reschedule" as the [A] of "postpone."',blanks:[{l:'[A]',c:['synonym','opposite'],a:'opposite'}]},
+  {n:'본54',t:'g',en:'[A], if a meeting scheduled for Thursday is moved to Wednesday, it is considered "preponed."',blanks:[{l:'[A]',c:['However','For instance'],a:'For instance'}]},
+  {n:'본55',t:'g',en:'If a meeting scheduled for Thursday [A] moved to Wednesday, it is considered "preponed."',blanks:[{l:'[A]',c:['is','are'],a:'is'}]},
+  {n:'본56',t:'g',en:'If a meeting scheduled for Thursday is moved to Wednesday, it [A] "preponed."',blanks:[{l:'[A]',c:['considers','is considered'],a:'is considered'}]},
+  {n:'본57',t:'g',en:'Hong Kong English speakers shout "add oil" [A] encouragement or support.',blanks:[{l:'[A]',c:['showing','to show'],a:'to show'}]},
+  {n:'본60',t:'g',en:'In the Philippines, there [A] many houses with "dirty kitchens."',blanks:[{l:'[A]',c:['is','are'],a:'are'}]},
+  {n:'본61',t:'g',en:'In the Philippines, there are many houses with "dirty kitchens," [A] are not actually "dirty" kitchens.',blanks:[{l:'[A]',c:['which','that'],a:'which'}]},
+  {n:'본62',t:'g',en:'There are many houses with "dirty kitchens," which [A] not actually "dirty" kitchens.',blanks:[{l:'[A]',c:['is','are'],a:'are'}]},
+  {n:'본63',t:'g',en:'[A], they refer to kitchens outside the home.',blanks:[{l:'[A]',c:['Instead','Furthermore'],a:'Instead'}]},
+  {n:'본66',t:'g',en:'This evolution allows language to better match up with the everyday experiences of the communities [A] utilize it.',blanks:[{l:'[A]',c:['that','where'],a:'that'}]},
+  {n:'본67',t:'g',en:'This evolution allows language to better match up with the everyday experiences of the communities that [A] it.',blanks:[{l:'[A]',c:['utilize','utilizes'],a:'utilize'}]},
+  {n:'본68',t:'g',en:'As these English expressions are widely [A] locally and gain exposure in other countries.',blanks:[{l:'[A]',c:['using','used'],a:'used'}]},
+  {n:'본69',t:'g',en:'As these English expressions are widely used locally and [A] exposure in other countries.',blanks:[{l:'[A]',c:['lose','gain'],a:'gain'}]},
+  {n:'본70',t:'g',en:'As these English expressions gain exposure in [A] countries, they contribute to the expansion of English vocabulary.',blanks:[{l:'[A]',c:['other','others'],a:'other'}]},
+  {n:'본72',t:'g',en:'These expressions contribute to the [A] and diversification of the English vocabulary.',blanks:[{l:'[A]',c:['expansion','reduction'],a:'expansion'}]},
+  {n:'본73',t:'g',en:'These expressions contribute to the expansion and [A] of the English vocabulary.',blanks:[{l:'[A]',c:['uniformity','diversification'],a:'diversification'}]},
+  {n:'본75',t:'g',en:'[A] the most popular English words borrowed from foreign languages include established terms.',blanks:[{l:'[A]',c:['Some','Some of'],a:'Some of'}]},
+  {n:'본76',t:'g',en:'Some of the most popular English words [A] from foreign languages include established terms.',blanks:[{l:'[A]',c:['borrowing','borrowed'],a:'borrowed'}]},
+  {n:'본77',t:'g',en:'Some of the most popular English words borrowed from foreign languages [A] established terms such as tsunami, emoji, and origami.',blanks:[{l:'[A]',c:['include','includes'],a:'include'}]},
+  {n:'본78',t:'g',en:'Some of the most popular English words include [A] terms such as tsunami, emoji, and origami.',blanks:[{l:'[A]',c:['establishing','established'],a:'established'}]},
+  {n:'본81',t:'g',en:'Recently, as the Korean wave has spread [A], words related to Korean culture have been added to English dictionaries.',blanks:[{l:'[A]',c:['locally','globally'],a:'globally'}]},
+  {n:'본82',t:'g',en:'Recently, words [A] to Korean culture such as kimchi, hanbok have been added to English dictionaries.',blanks:[{l:'[A]',c:['related','are related'],a:'related'}]},
+  {n:'본83',t:'g',en:'Words related to Korean culture [A] been added to English dictionaries.',blanks:[{l:'[A]',c:['have','has'],a:'have'}]},
+  {n:'본84',t:'g',en:'Words related to Korean culture have [A] to English dictionaries.',blanks:[{l:'[A]',c:['added','been added'],a:'been added'}]},
+  {n:'본85',t:'g',en:'More and more Korean words are [A] to English dictionaries.',blanks:[{l:'[A]',c:['adding','being added'],a:'being added'}]},
+  {n:'본87',t:'g',en:'As words and expressions [A] to Korean culture are included in English dictionaries, English vocabulary is becoming more diversified.',blanks:[{l:'[A]',c:['related','are related'],a:'related'}]},
+  {n:'본88',t:'g',en:'As words and expressions related to Korean culture [A] included in English dictionaries, English vocabulary is becoming more diversified.',blanks:[{l:'[A]',c:['is','are'],a:'are'}]},
+  {n:'본89',t:'g',en:'As words and expressions related to Korean culture are [A] in English dictionaries, English vocabulary is becoming more diversified.',blanks:[{l:'[A]',c:['included','excluded'],a:'included'}]},
+  {n:'본91',t:'g',en:'The understanding of Korean culture around the world [A], accordingly.',blanks:[{l:'[A]',c:['deepens','is deepened'],a:'is deepened'}]},
+  {n:'본93',t:'g',en:'We are [A] opportunities to broaden our understanding of other cultures.',blanks:[{l:'[A]',c:['creating','created'],a:'creating'}]},
+  {n:'본94',t:'g',en:'We are creating opportunities to [A] our understanding of and respect for other cultures.',blanks:[{l:'[A]',c:['narrow','broaden'],a:'broaden'}]},
+  {n:'본95',t:'g',en:'We are creating opportunities to broaden our understanding of and respect for [A] cultures.',blanks:[{l:'[A]',c:['another','other'],a:'other'}]},
+  {n:'본97',t:'g',en:'In this respect, English speakers around the world [A] to be open to other English speakers.',blanks:[{l:'[A]',c:['need','needs'],a:'need'}]},
+  {n:'본98',t:'g',en:'English speakers around the world need to be [A] to other English speakers.',blanks:[{l:'[A]',c:['open','closed'],a:'open'}]},
+  {n:'본99',t:'g',en:'English speakers around the world need to be open to [A] English speakers.',blanks:[{l:'[A]',c:['other','others'],a:'other'}]},
+  {n:'본101',t:'g',en:'Embracing the diversity of English, we can build a more [A] community of English speakers.',blanks:[{l:'[A]',c:['inclusive','exclusive'],a:'inclusive'}]},
+  {n:'본102',t:'g',en:'We can build a more inclusive community of English speakers [A] everyone\'s voice is heard without prejudice.',blanks:[{l:'[A]',c:['which','where'],a:'where'}]},
+  {n:'본103',t:'g',en:'We can build a community where everyone\'s voice [A] without prejudice or stereotypes.',blanks:[{l:'[A]',c:['hears','is heard'],a:'is heard'}]},
+  {n:'본104',t:'g',en:'English [A] not solely belong to native speakers.',blanks:[{l:'[A]',c:['is','does'],a:'does'}]},
+  {n:'본105',t:'g',en:'English does not solely [A] to native speakers.',blanks:[{l:'[A]',c:['belong','belonged'],a:'belong'}]},
+  // 본문 외
+  {n:'외1',t:'g',en:'In 1828, Noah Webster [A] "An American Dictionary of the English Language."',blanks:[{l:'[A]',c:['publishing','published'],a:'published'}]},
+  {n:'외2',t:'g',en:'Noah Webster published his dictionary with a goal of [A] America with its own version of the English language.',blanks:[{l:'[A]',c:['provide','providing'],a:'providing'}]},
+  {n:'외3',t:'g',en:'Noah Webster published his dictionary with a goal of providing America [A] its own version of the English language.',blanks:[{l:'[A]',c:['for','with'],a:'with'}]},
+  {n:'외5',t:'g',en:'Most dictionaries in Webster\'s day dictated how words should be used rather than [A] the way people actually used English.',blanks:[{l:'[A]',c:['documenting','documented'],a:'documenting'}]},
+  {n:'외6',t:'g',en:'Most dictionaries dictated how words should be used rather than documenting [A] people actually used English in daily life.',blanks:[{l:'[A]',c:['the way','the way how'],a:'the way'}]},
+  {n:'외7',t:'g',en:'In his dictionary, Webster [A] this convention and sought to describe the way Americans spoke.',blanks:[{l:'[A]',c:['obeyed','broke'],a:'broke'}]},
+  {n:'외9',t:'g',en:'When he [A] words in his dictionary, critics accused him of polluting the English language.',blanks:[{l:'[A]',c:['excluded','included'],a:'included'}]},
+  {n:'외11',t:'g',en:'[A], Webster argued that these words captured American variations of English.',blanks:[{l:'[A]',c:['However','Therefore'],a:'However'}]},
+  {n:'외12',t:'g',en:'Webster argued [A] these words captured American variations of English, distinguishing American English from British English.',blanks:[{l:'[A]',c:['that','what'],a:'that'}]},
+  {n:'외13',t:'g',en:'Webster argued that these words [A] American variations of English.',blanks:[{l:'[A]',c:['captured','were captured'],a:'captured'}]},
+  {n:'외15',t:'g',en:'With the [A] of English as the world\'s lingua franca, there has been a movement to register English variations all over the world.',blanks:[{l:'[A]',c:['rise','decline'],a:'rise'}]},
+  {n:'외17',t:'g',en:'There has been a movement to register English variations all over the world, [A] with the creation of the Oxford Handbook of World Englishes.',blanks:[{l:'[A]',c:['for example','in addition'],a:'for example'}]},
+  {n:'외19',t:'g',en:'Now, it is essential for English dictionaries to [A] and document words and phrases.',blanks:[{l:'[A]',c:['recognize','recognizing'],a:'recognize'}]},
+  {n:'외20',t:'g',en:'Now, it is essential for English dictionaries to recognize and [A] words and phrases.',blanks:[{l:'[A]',c:['document','documents'],a:'document'}]},
+  {n:'외21',t:'g',en:'It is essential to recognize words and phrases [A] reflect the identities of the multicultural populations.',blanks:[{l:'[A]',c:['that','where'],a:'that'}]},
+  {n:'외22',t:'g',en:'It is essential to recognize words and phrases that [A] the identities and experiences of the multicultural populations.',blanks:[{l:'[A]',c:['reflect','reject'],a:'reflect'}]},
+  {n:'외23',t:'g',en:'It is essential to recognize words that reflect the identities of the multicultural populations [A] use English.',blanks:[{l:'[A]',c:['who','which'],a:'who'}]},
+  {n:'외24',t:'g',en:'It is essential to recognize words that reflect the identities of the multicultural populations who [A] English.',blanks:[{l:'[A]',c:['use','uses'],a:'use'}]},
+
+  // ── 알맞지 않은 단어 ─────────────────────────────────────
+  {n:'본6',t:'w',en:'You would be [A] momentarily, but laugh when you learned that the term "robot" also means "traffic light" in South Africa.',q:'문맥상 알맞지 않은 단어는?',c:['puzzled','confused','pleased','embarrassed'],a:'pleased'},
+  {n:'본27',t:'w',en:'About 1.75 billion people use English due to the high demand of English in [A] fields such as science, technology, business, and entertainment.',q:'문맥상 알맞지 않은 단어는?',c:['vital','trivial','crucial','significant'],a:'trivial'},
+  {n:'본31',t:'w',en:'These factors have consistently contributed to the [A] use and global influence of the English language.',q:'문맥상 알맞지 않은 단어는?',c:['limited','widespread','vast','extensive'],a:'limited'},
+  {n:'본51',t:'w',en:'In Indian English, the [A] "prepone" was coined to mean "to reschedule" as the opposite of "postpone."',q:'문맥상 알맞지 않은 단어는?',c:['term','semester','vocabulary'],a:'semester'},
+  {n:'본74',t:'w',en:'Moreover, English dictionaries have [A] words borrowed from foreign languages.',q:'문맥상 알맞지 않은 단어는?',c:['embraced','incorporated','eliminated','accepted'],a:'eliminated'},
+  {n:'외18',t:'w',en:'Now, it is [A] for English dictionaries to recognize and document words and phrases that reflect the identities of the multicultural populations.',q:'문맥상 알맞지 않은 단어는?',c:['essential','necessary','critical','vital','optional'],a:'optional'},
+
+  // ── 빈칸 채우기 ─────────────────────────────────────────
+  {n:'본4',t:'b',ko:'아마도 당신은 사람처럼 생긴 로봇을 찾기 위해 차 앞을 둘러볼 것이다.',en:'You would probably _____ the front of your car for a robot that looks like a human.',hint:'힌트: 둘러보다 (2단어)',a:'look around'},
+  {n:'본10',t:'b',ko:'남아프리카 공화국에서는 "robot"이 또한 "신호등"을 의미한다.',en:'You would laugh when you learned that the term "robot" also means "_____" in South Africa.',hint:'힌트: 신호등 (2단어)',a:'traffic light'},
+  {n:'본15',t:'b',ko:'이것은 또한 세계 영어의 다양성을 강조한다.',en:'It also _____ the diversity of World Englishes.',hint:'힌트: 강조하다 (1단어)',a:'highlights'},
+  {n:'본19',t:'b',ko:'영어는 많은 나라들에서 광범위한 사용과 채택으로 인해 널리 사용되는 공통어가 되었다.',en:'English has become a widely used "_____" due to its extensive usage and adoption in many countries.',hint:'힌트: 공통어 (2단어)',a:'lingua franca'},
+  {n:'본29',t:'b',ko:'디지털 시대에 사람들은 매일 영어로 된 엄청난 양의 온라인 정보와 자료들에 노출되어 있다.',en:'In the digital era, people _____ a vast amount of online information and resources in English on a daily basis.',hint:'힌트: ~에 노출되다 (3단어)',a:'are exposed to'},
+  {n:'본34',t:'b',ko:'국가마다 영어 능력이 향상됨에 따라 다양한 영어 종류들이 전 세계적으로 등장했다.',en:'Various English varieties have emerged _____, including Singaporean English, Korean English, Indian English, and others.',hint:'힌트: 전 세계적으로 (1단어)',a:'worldwide'},
+  {n:'본41',t:'b',ko:'그 결과, 우리는 오늘날 영어의 다른 종류들을 단순히 "영어"가 아닌, "영어들"로 지칭한다.',en:'As a result, we now _____ the different varieties of English as "Englishes," not simply "English."',hint:'힌트: ~을 ~라고 부르다 (2단어)',a:'refer to'},
+  {n:'본42',t:'b',ko:'우리는 오늘날 영어의 다른 종류들을 단순히 "영어"가 아닌, "영어들"로 지칭한다.',en:'As a result, we now refer to the different varieties of English _____ "Englishes," not simply "English."',hint:'힌트: ~로서 (1단어)',a:'as'},
+  {n:'본45',t:'b',ko:'지역 사람들이 그 언어를 자신들의 일상의 현실과 문화적 맥락을 더 정확하게 반영할 수 있도록 활용함에 따라',en:'As the local people _____ the language to more accurately reflect their daily realities and cultural contexts.',hint:'힌트: 활용하다 (1단어)',a:'utilize'},
+  {n:'본46',t:'b',ko:'지역 사람들이 그 언어를 자신들의 일상의 현실을 더 정확하게 반영하도록 활용한다.',en:'As the local people utilize the language to more accurately _____ their daily realities and cultural contexts.',hint:'힌트: 반영하다 (1단어)',a:'reflect'},
+  {n:'본47',t:'b',ko:'언어 변화는 문법, 발음, 어휘 및 일상 표현들을 포함해 다양한 언어 양상에 걸쳐 발생한다.',en:'Linguistic change _____ across various aspects of language, including grammar, pronunciation, vocabulary, and everyday expressions.',hint:'힌트: 발생하다 (2단어)',a:'takes place'},
+  {n:'본52',t:'b',ko:'인도 영어에서, "prepone"은 "postpone"의 반의어로서 "일정을 조정하다"의 의미로 만들어졌다.',en:'In Indian English, the term "prepone" was _____ to mean "to reschedule" as the opposite of "postpone."',hint:'힌트: (새 단어를) 만들다 (1단어)',a:'coined'},
+  {n:'본58',t:'b',ko:'"add oil"은 중국어 표현을 그대로 옮긴 것이다.',en:'Hong Kong English speakers shout "add oil" to show encouragement or support, a _____ from a Chinese expression.',hint:'힌트: 직접 번역 (2단어)',a:'direct translation'},
+  {n:'본65',t:'b',ko:'이러한 진화는 언어가 그것을 사용하는 공동체들의 일상 경험과 문화적 맥락에 더 잘 부합하도록 한다.',en:'This evolution allows language to better _____ the everyday experiences and cultural contexts of the communities that utilize it.',hint:'힌트: ~에 부합하다 (3단어)',a:'match up with'},
+  {n:'본71',t:'b',ko:'이러한 영어 표현들은 영어 어휘의 확장과 다양화에 기여한다.',en:'They _____ the expansion and diversification of the English vocabulary.',hint:'힌트: ~에 기여하다 (2단어)',a:'contribute to'},
+  {n:'본79',t:'b',ko:'Hygge와 kiosk 또한 영어 화자들 사이에서 전 세계적으로 통용되고 있다.',en:'Hygge in Danish and kiosk in Turkish have also _____ worldwide currency among English speakers.',hint:'힌트: 얻다 (1단어)',a:'gained'},
+  {n:'본80',t:'b',ko:'Hygge와 kiosk 또한 영어 화자들 사이에서 전 세계적으로 통용되고 있다.',en:'Hygge in Danish and kiosk in Turkish have also gained worldwide _____ among English speakers.',hint:'힌트: 통용, 유통 (1단어)',a:'currency'},
+  {n:'본90',t:'b',ko:'한국 문화와 관련된 단어들과 표현들이 영어 사전들에 포함됨에 따라, 영어 어휘가 더 다양화되고 있다.',en:'As words and expressions related to Korean culture are included in English dictionaries, English vocabulary is becoming more _____.',hint:'힌트: 다양화된 (1단어)',a:'diversified'},
+  {n:'본96',t:'b',ko:'이 점에서, 전 세계의 영어 화자들은 다른 영어 화자들에 대해 개방된 자세를 가질 필요가 있다.',en:'_____, English speakers around the world need to be open to other English speakers.',hint:'힌트: 이 점에서 (3단어)',a:'In this respect'},
+  {n:'외14',t:'b',ko:'Webster는 이러한 단어들이 영어의 미국 변이들을 포착함으로써, 미국 영어를 영국 영어와 구별한다고 주장했다.',en:'Webster argued that these words captured American variations of English, _____ American English from British English.',hint:'힌트: ~을 구별하다 (1단어)',a:'distinguishing'},
+
+  // ── 어순 배열 ─────────────────────────────────────────
+  {n:'본5',t:'o',ko:'아마도 당신은 사람처럼 생긴 로봇을 찾기 위해 차 앞을 둘러볼 것이다.',en:'You would probably look around the front of your car for a robot _____.',ws:['like','that','a human','looks'],a:'that looks like a human'},
+  {n:'본40',t:'o',ko:'그러나, 미국 영어는 초기에는 표준 형태라기보다 지역적 변이로 보였던 것에 주목하는 것이 중요하다.',en:'However, it is important to note _____.',ws:['a regional variation','initially seen','a standard form','was','rather than','as','American English','that'],a:'that American English was initially seen as a regional variation rather than a standard form'},
+  {n:'본49',t:'o',ko:'영어 어휘는 변화되어 왔다.',en:'_____ and new expressions have been created within the different varieties of English.',ws:['has','English','modified','vocabulary','been'],a:'English vocabulary has been modified'},
+  {n:'본59',t:'o',ko:'"add oil"은 원래 엔진에 휘발유를 더 주입한다는 의미였다.',en:'Hong Kong English speakers shout "add oil" to show encouragement, a direct translation from a Chinese expression, _____.',ws:['originally meant','an engine','gasoline','which','more','into','to inject'],a:'which originally meant to inject more gasoline into an engine'},
+  {n:'본86',t:'o',ko:'점점 더 많은 한국 단어들이 영어 사전들에 추가되면서, 영어 어휘가 더욱 풍성해지는 결과를 낳았다.',en:'More and more Korean words are being added to English dictionaries, _____.',ws:['richer','vocabulary','English','a','resulting in'],a:'resulting in a richer English vocabulary'},
+  {n:'본100',t:'o',ko:'영어의 다양성을 수용하며 우리는 보다 포용적인 영어 화자들의 공동체를 만들 수 있다.',en:'_____, we can build a more inclusive community of English speakers.',ws:['English','the diversity','embracing','of'],a:'Embracing the diversity of English'},
+  {n:'본106',t:'o',ko:'영어는 단지 원어민 화자들에게만 속하는 것이 아니고, 그것을 사용하는 모두를 위한 언어이다.',en:'English does not solely belong to native speakers, but instead _____.',ws:['for','language','a','is','uses','it','it','who','anyone'],a:'it is a language for anyone who uses it'},
+  {n:'외4',t:'o',ko:'Webster 시대의 대부분의 사전들은 영어가 어떻게 사용되어야 하는지를 규정하였다.',en:'Most dictionaries in Webster\'s day dictated _____ rather than documenting the way people actually used English.',ws:['should','how','words','English','used','be'],a:'how English words should be used'},
+  {n:'외16',t:'o',ko:'영어가 세계의 공통어로 부상하면서, 전 세계에 걸쳐 영어의 변이들을 등록하려는 움직임이 있었다.',en:'With the rise of English as the world\'s lingua franca, _____ all over the world.',ws:['variations','to register','there','a movement','has','English','been'],a:'there has been a movement to register English variations'},
+];
+
+const TOTAL=20,CUTLINE=18;
+const T_G=5,T_W=5,T_B=10,T_O=30;
+const CIRCUM=2*Math.PI*20;
+
+let questions=[],idx=0,answers={},timeouts={},screen='intro';
+let timerSec=5,timerInterval=null;
+let orderPlaced=[],orderAvail=[];
+
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function getTime(q){return q.t==='g'?T_G:q.t==='w'?T_W:q.t==='b'?T_B:T_O;}
+
+function start(){
+  questions=shuffle(ALL_Q).slice(0,TOTAL);
+  idx=0;answers={};timeouts={};screen='quiz';
+  initOrder();startTimer();render();
+}
+
+function initOrder(){
+  const q=questions[idx];
+  if(q&&q.t==='o'){orderAvail=shuffle([...q.ws]);orderPlaced=[];}
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerSec=getTime(questions[idx]);
+  timerInterval=setInterval(()=>{timerSec--;updateTimerUI();if(timerSec<=0)onTimeout();},1000);
+}
+
+function updateTimerUI(){
+  const ring=document.querySelector('.ring-fill');
+  const num=document.querySelector('.timer-num');
+  const wrap=document.querySelector('.tw-inner');
+  if(!ring||!num)return;
+  const mx=getTime(questions[idx]);
+  ring.style.strokeDashoffset=CIRCUM*(1-(timerSec/mx));
+  num.textContent=timerSec;
+  if(wrap)wrap.className='tw-inner'+(timerSec<=Math.ceil(mx*.12)?'td':timerSec<=Math.ceil(mx*.3)?'tw':'');
+}
+
+function onTimeout(){
+  clearInterval(timerInterval);
+  timeouts[idx]=true;answers[idx]='__timeout__';
+  render();setTimeout(()=>advance(),1300);
+}
+
+function advance(){
+  if(idx<TOTAL-1){idx++;initOrder();startTimer();render();}
+  else{clearInterval(timerInterval);screen='result';render();}
+}
+
+function isCorrect(q,qi){
+  const a=answers[qi];
+  if(!a||a==='__timeout__')return false;
+  if(q.t==='g')return q.blanks.every((_,bi)=>answers[`${qi}_${bi}`]===q.blanks[bi].a);
+  if(q.t==='w')return a===q.a;
+  if(q.t==='b')return a.trim().toLowerCase()===q.a.toLowerCase();
+  if(q.t==='o')return a.trim().toLowerCase()===q.a.trim().toLowerCase();
+  return false;
+}
+
+function scoreQ(){return questions.reduce((c,q,qi)=>isCorrect(q,qi)?c+1:c,0);}
+function typeLabel(t){return t==='g'?'어법&어휘 선택':t==='w'?'알맞지 않은 단어':t==='b'?'빈칸 채우기':'어순 배열';}
+function typeCls(t){return t==='g'?'tb-g':t==='w'?'tb-w':t==='b'?'tb-b':'tb-o';}
+function typeTime(t){return t==='g'?'5초':t==='w'?'5초':t==='b'?'10초':'30초';}
+
+function render(){
+  const app=document.getElementById('app');
+  if(screen==='intro')app.innerHTML=renderIntro();
+  else if(screen==='quiz')app.innerHTML=renderQuiz();
+  else app.innerHTML=renderResult();
+  attachEvents();
+}
+
+function renderIntro(){
+  const types=['g','w','b','o'];
+  const dots={g:'#185FA5',w:'#A32D2D',b:'#6B3FA0',o:'#BA7517'};
+  return `<div class="intro-box">
+  <div class="intro-logo">YBM(박준언) · 공통영어1</div>
+  <div class="intro-title">Lesson 3 Check<br>종합 퀴즈</div>
+  <div class="intro-sub">English or Englishes?</div>
+  <div class="type-legend">${types.map(t=>`<span class="type-badge ${typeCls(t)}">${typeLabel(t)}</span>`).join('')}</div>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-num">${TOTAL}</div><div class="info-lbl">랜덤 문항</div></div>
+    <div class="info-card"><div class="info-num">${CUTLINE}개</div><div class="info-lbl">합격 커트라인</div></div>
+    <div class="info-card"><div class="info-num">4가지</div><div class="info-lbl">문제 유형</div></div>
+  </div>
+  <div class="time-grid">${types.map(t=>`<div class="time-card"><div class="time-dot" style="background:${dots[t]}"></div><div><div class="time-lbl">${typeLabel(t)}</div><div class="time-val">제한 ${typeTime(t)}</div></div></div>`).join('')}</div>
+  <button class="start-btn" id="start-btn">시작하기</button>
+</div>`;
+}
+
+function renderQuiz(){
+  const q=questions[idx];
+  const mx=getTime(q);
+  const pct=Math.round((idx/TOTAL)*100);
+  const offset=CIRCUM*(1-(timerSec/mx));
+  const twCls=timerSec<=Math.ceil(mx*.12)?'td':timerSec<=Math.ceil(mx*.3)?'tw':'';
+  const isTO=timeouts[idx];
+
+  let enHtml=q.en;
+  if(q.t==='g')q.blanks.forEach(b=>{enHtml=enHtml.replace(b.l,`<span class="blank-tag">${b.l}</span>`);});
+
+  const curBi=q.t==='g'?q.blanks.findIndex((_,bi)=>answers[`${idx}_${bi}`]===undefined):-1;
+  const b=curBi>=0?q.blanks[curBi]:null;
+
+  let bodyHtml='';
+  if(isTO){
+    const ans=q.t==='g'?q.blanks.map(x=>x.a).join(' / '):q.a;
+    bodyHtml=`<div class="timeout-msg">⏰ 시간 초과! &nbsp;정답: <strong>${ans}</strong></div>`;
+  } else if(q.t==='g'&&b){
+    bodyHtml=`<div class="blank-lbl">${b.l} 중 알맞은 것은?</div>
+    <div class="choices">${b.c.map(c=>`<button class="choice-btn" data-t="g" data-bi="${curBi}" data-ch="${c}">${c}</button>`).join('')}</div>`;
+  } else if(q.t==='w'&&!answers[idx]){
+    bodyHtml=`<div class="blank-lbl">${q.q}</div>
+    <div class="choices">${q.c.map(c=>`<button class="choice-btn" data-t="w" data-ch="${c}">${c}</button>`).join('')}</div>`;
+  } else if(q.t==='b'&&!answers[idx]){
+    bodyHtml=`<div class="blank-hint">${q.hint}</div>
+    <div class="blank-input-wrap">
+      <input class="blank-input" id="blank-inp" type="text" placeholder="영어로 입력하세요" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="submit-btn" id="blank-sub">확인</button>
+    </div>`;
+  } else if(q.t==='b'&&answers[idx]){
+    const ok=answers[idx].trim().toLowerCase()===q.a.toLowerCase();
+    bodyHtml=`<div class="answer-reveal ${ok?'ar-ok':'ar-ng'}">${ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+q.a+'</strong>'}</div>`;
+  } else if(q.t==='o'&&!answers[idx]){
+    const placedHtml=orderPlaced.length>0?orderPlaced.map((w,i)=>`<span class="word-chip wc-placed" data-pi="${i}">${w}</span>`).join(''):`<span style="font-size:12px;color:var(--hint)">단어를 클릭해서 순서대로 배열하세요</span>`;
+    const availHtml=orderAvail.map((w,i)=>`<span class="word-chip wc-avail" data-ai="${i}">${w}</span>`).join('');
+    bodyHtml=`<div class="order-area-lbl">배열 순서</div>
+    <div class="order-area ${orderPlaced.length>0?'filled':''}">${placedHtml}</div>
+    <div class="order-area-lbl" style="margin-top:10px;">단어 목록</div>
+    <div class="order-area">${availHtml}</div>
+    <button class="order-check-btn" id="order-check" ${orderPlaced.length===0?'disabled':''}>정답 확인</button>`;
+  } else if(q.t==='o'&&answers[idx]){
+    const ok=answers[idx].trim().toLowerCase()===q.a.trim().toLowerCase();
+    bodyHtml=`<div class="answer-reveal ${ok?'ar-ok':'ar-ng'}">${ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+q.a+'</strong>'}</div>`;
+  }
+
+  const koBlock=(q.t==='o'||q.t==='b')&&q.ko?`<div class="q-ko">${q.ko}</div>`:'';
+
+  return `<div class="hd-row">
+  <div class="quiz-counter">문항 ${idx+1} / ${TOTAL}</div>
+  <div class="cutline-chip">커트라인 ${CUTLINE}개</div>
+</div>
+<div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+<div class="timer-row">
+  <div class="timer-block">
+    <div class="timer-lbl">남은시간</div>
+    <div class="tw-inner ${twCls}">
+      <div class="timer-ring">
+        <svg width="52" height="52" viewBox="0 0 52 52">
+          <circle class="ring-bg" cx="26" cy="26" r="20"/>
+          <circle class="ring-fill" cx="26" cy="26" r="20" stroke-dasharray="${CIRCUM}" stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="timer-num">${timerSec}</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="q-card">
+  <div class="q-num">원문 ${q.n}번 &nbsp;<span class="type-badge ${typeCls(q.t)}">${typeLabel(q.t)}</span></div>
+  ${koBlock}
+  <div class="q-en">${enHtml}</div>
+  ${bodyHtml}
+</div>`;
+}
+
+function renderResult(){
+  const correct=scoreQ();
+  const toCount=Object.keys(timeouts).length;
+  const pass=correct>=CUTLINE;
+  const pct=Math.round((correct/TOTAL)*100);
+  const emoji=pass?(correct===TOTAL?'🎉':'👍'):(correct>=15?'💪':'📚');
+  const wrongIdxs=questions.map((_,qi)=>qi).filter(qi=>!isCorrect(questions[qi],qi));
+  return `<div class="result-card">
+  <div class="result-emoji">${emoji}</div>
+  <div class="result-score ${pass?'score-pass':'score-fail'}">${correct} / ${TOTAL}</div>
+  <div class="result-badge ${pass?'badge-pass':'badge-fail'}">${pass?'합격 ✓':'불합격 ✗'} · 커트라인 ${CUTLINE}개</div>
+  <div class="result-pct">정답률 ${pct}%</div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num s-ok">${correct}</div><div class="stat-lbl">정답</div></div>
+    <div class="stat-card"><div class="stat-num s-ng">${TOTAL-correct-toCount}</div><div class="stat-lbl">오답</div></div>
+    <div class="stat-card"><div class="stat-num s-to">${toCount}</div><div class="stat-lbl">시간초과</div></div>
+  </div>
+  <button class="retry-btn" id="retry-btn">다시 풀기 (새 랜덤 20문항)</button>
+</div>
+${wrongIdxs.length>0?`
+<div class="review-title">오답 목록 (${wrongIdxs.length}개)</div>
+${wrongIdxs.map(qi=>{
+  const q=questions[qi];
+  const isTO=timeouts[qi];
+  const ans=q.t==='g'?q.blanks.map(x=>x.a).join(' / '):q.a;
+  const ua=q.t==='g'
+    ?q.blanks.map((_,bi)=>{const s=answers[`${qi}_${bi}`];return(!s||s==='__timeout__')?'시간초과':s;}).join(' / ')
+    :(!answers[qi]||answers[qi]==='__timeout__'?'시간초과':answers[qi]);
+  return `<div class="review-item ${isTO?'to':''}">
+    <div class="r-num">원문 ${q.n}번 &nbsp;<span class="type-badge ${typeCls(q.t)}">${typeLabel(q.t)}</span>${isTO?' ⏰':''}</div>
+    ${q.ko?`<div class="r-ko">${q.ko}</div>`:''}
+    <div class="r-en">${q.en}</div>
+    <span class="tag ${isTO?'tag-to':'tag-ng'}">${isTO?'시간초과':'선택/입력: '+ua}</span>
+    <span class="tag tag-ok">정답: ${ans}</span>
+  </div>`;}).join('')}`
+:`<div style="text-align:center;color:var(--green);font-weight:800;padding:20px;font-size:15px;">전 문항 정답! 완벽합니다 🎉</div>`}`;
+}
+
+function attachEvents(){
+  const app=document.getElementById('app');
+  const s=app.querySelector('#start-btn');if(s)s.addEventListener('click',start);
+  const r=app.querySelector('#retry-btn');if(r)r.addEventListener('click',start);
+  app.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const t=btn.dataset.t,ch=btn.dataset.ch;
+    if(t==='g'){
+      const bi=parseInt(btn.dataset.bi),key=`${idx}_${bi}`;
+      if(answers[key]!==undefined)return;
+      const cor=questions[idx].blanks[bi].a;
+      answers[key]=ch;answers[idx]=ch;
+      const ok=ch===cor;
+      btn.classList.add(ok?'correct':'wrong');
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b2=>{b2.disabled=true;if(!ok&&b2.dataset.ch===cor)b2.classList.add('correct');});
+      const nb=questions[idx].blanks.findIndex((_,i)=>answers[`${idx}_${i}`]===undefined);
+      setTimeout(()=>{if(nb>=0){clearInterval(timerInterval);timerSec=T_G;startTimer();render();}else advance();},ok?400:800);
+    } else {
+      if(answers[idx]!==undefined)return;
+      const cor=questions[idx].a;
+      answers[idx]=ch;
+      const ok=ch===cor;
+      btn.classList.add(ok?'correct':'wrong');
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b2=>{b2.disabled=true;if(!ok&&b2.dataset.ch===cor)b2.classList.add('correct');});
+      setTimeout(()=>advance(),ok?400:800);
+    }
+  }));
+  const bi=app.querySelector('#blank-inp'),bs=app.querySelector('#blank-sub');
+  if(bi&&bs){
+    const doSub=()=>{
+      const val=bi.value.trim();if(!val)return;
+      clearInterval(timerInterval);
+      answers[idx]=val;
+      const ok=val.toLowerCase()===questions[idx].a.toLowerCase();
+      bi.classList.add(ok?'correct':'wrong');bi.disabled=true;bs.disabled=true;
+      const fb=document.createElement('div');
+      fb.className=`answer-reveal ${ok?'ar-ok':'ar-ng'}`;
+      fb.innerHTML=ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+questions[idx].a+'</strong>';
+      bs.parentElement.parentElement.appendChild(fb);
+      setTimeout(()=>advance(),ok?600:1100);
+    };
+    bs.addEventListener('click',doSub);
+    bi.addEventListener('keydown',e=>{if(e.key==='Enter')doSub();});
+    setTimeout(()=>bi.focus(),80);
+  }
+  app.querySelectorAll('.wc-placed').forEach(chip=>chip.addEventListener('click',()=>{
+    const i=parseInt(chip.dataset.pi);
+    orderAvail.push(orderPlaced[i]);orderPlaced.splice(i,1);render();
+  }));
+  app.querySelectorAll('.wc-avail').forEach(chip=>chip.addEventListener('click',()=>{
+    const i=parseInt(chip.dataset.ai);
+    orderPlaced.push(orderAvail[i]);orderAvail.splice(i,1);render();
+  }));
+  const oc=app.querySelector('#order-check');
+  if(oc)oc.addEventListener('click',()=>{
+    if(orderPlaced.length===0)return;
+    clearInterval(timerInterval);
+    const ua=orderPlaced.join(' ');
+    answers[idx]=ua;
+    const ok=ua.trim().toLowerCase()===questions[idx].a.trim().toLowerCase();
+    const fb=document.createElement('div');
+    fb.className=`answer-reveal ${ok?'ar-ok':'ar-ng'}`;
+    fb.innerHTML=ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+questions[idx].a+'</strong>';
+    oc.parentElement.appendChild(fb);
+    oc.disabled=true;
+    app.querySelectorAll('.word-chip').forEach(c=>c.style.pointerEvents='none');
+    setTimeout(()=>advance(),ok?600:1200);
+  });
+}
+render();
+</script>
+</body>
+</html>
